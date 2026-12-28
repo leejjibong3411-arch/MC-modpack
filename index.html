@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chai Server Modpack - 공식 배포 페이지</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        if (typeof tailwind !== "undefined") {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['"Noto Sans KR"', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'monospace']
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 relative overflow-x-hidden min-h-screen flex flex-col">
+
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[48rem] h-[28rem] rounded-full bg-emerald-500/10 blur-[120px]"></div>
+    </div>
+
+    <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <button type="button" id="logo-btn" class="flex items-center gap-2.5 group text-left cursor-pointer">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500/25 transition-colors flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                    </svg>
+                </div>
+                <span id="nav-brand" class="font-bold text-slate-100 tracking-tight text-sm sm:text-base whitespace-nowrap">The Chai Server</span>
+            </button>
+
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-400">
+                <a href="#download" data-nav-public="1" class="px-2.5 py-2 rounded-lg hover:text-emerald-400 hover:bg-slate-800/60 transition-colors">다운로드</a>
+                <a href="#server" data-nav-public="1" class="px-2.5 py-2 rounded-lg hover:text-emerald-400 hover:bg-slate-800/60 transition-colors">서버 주소</a>
+                <a href="#install" data-nav-public="1" class="px-2.5 py-2 rounded-lg hover:text-emerald-400 hover:bg-slate-800/60 transition-colors">설치 방법</a>
+                <a href="#patchnotes" data-nav-public="1" class="px-2.5 py-2 rounded-lg hover:text-emerald-400 hover:bg-slate-800/60 transition-colors">패치노트</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button type="button" id="admin-tab-btn"
+                        class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition-colors cursor-pointer whitespace-nowrap">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                    </svg>
+                    <span id="admin-tab-label">관리자</span>
+                </button>
+
+                <button type="button" id="open-login-btn"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-colors cursor-pointer whitespace-nowrap">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                    </svg>
+                    <span>로그인</span>
+                </button>
+
+                <div id="user-menu" class="hidden flex items-center gap-2">
+                    <span id="user-email-badge" class="hidden sm:inline-block max-w-[160px] truncate px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300"></span>
+                    <button type="button" id="logout-btn"
+                            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-slate-700 hover:border-rose-500/35 transition-colors cursor-pointer whitespace-nowrap">
+                        로그아웃
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="setup-warning-banner" class="hidden bg-amber-500/10 border-b border-amber-500/25">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm text-amber-200">
+            <svg class="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+            <span id="setup-warning-text" class="break-all">Firebase 연결을 확인해 주세요.</span>
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16">
+
+        <div id="public-view" class="space-y-16 sm:space-y-20">
+
+            <div id="site-notice-box" class="hidden rounded-2xl bg-sky-500/10 border border-sky-500/30 px-5 py-3.5 flex items-start gap-3">
+                <svg class="w-5 h-5 text-sky-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46" />
+                </svg>
+                <div class="text-sm text-sky-100 leading-relaxed">
+                    <span class="font-bold text-sky-300 mr-1.5">공지</span>
+                    <span id="site-notice-text"></span>
+                </div>
+            </div>
+
+            <section id="download" class="scroll-mt-24 text-center space-y-8">
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <span id="badge-mc" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-slate-900 border border-slate-700 text-slate-300">
+                        MC 1.21.1
+                    </span>
+                    <span id="badge-loader" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/10 border border-amber-500/30 text-amber-400">
+                        NeoForge 21.1.268
+                    </span>
+                    <span id="badge-version" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                        v1.1.0 (Latest)
+                    </span>
+                </div>
+
+                <div class="space-y-4 max-w-2xl mx-auto">
+                    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                        <span id="hero-title-main">The Chai Server</span>
+                        <span id="hero-title-accent" class="text-emerald-400">Modpack</span>
+                    </h1>
+                    <p id="hero-description" class="text-slate-400 text-base sm:text-lg leading-relaxed whitespace-pre-line">Create 자동화, 요리, 차원 탐험 보스 모드가 어우러진 서버 전용 모드팩입니다.
+아래 버튼으로 최신 파일을 받아 바로 접속해 보세요.</p>
+                </div>
+
+                <div class="flex flex-col items-center gap-4 pt-2">
+                    <a id="download-btn"
+                       href="https://example.com/modpack-v1.1.0.zip"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       download="TheChaiServer-Modpack-v1.1.0.zip"
+                       class="group inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base sm:text-lg shadow-lg shadow-emerald-500/20 hover:shadow-emerald-400/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                        <svg class="w-6 h-6 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        <span>최신 모드팩 다운로드 (.zip)</span>
+                    </a>
+
+                    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
+                        <div class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                            </svg>
+                            <span>최근 업데이트: <strong id="meta-updated" class="text-slate-200">2026.12.28</strong></span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25z" />
+                            </svg>
+                            <span>권장 메모리(RAM): <strong id="meta-ram" class="text-slate-200">4GB ~ 6GB</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="server" class="scroll-mt-24">
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <span id="status-dot-wrap" class="relative flex h-2.5 w-2.5">
+                                    <span id="status-dot-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span id="status-dot-solid" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                                </span>
+                                <h2 class="text-lg sm:text-xl font-bold text-white">서버 접속 주소</h2>
+                                <span id="status-label" class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                    온라인
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-400">마인크래프트 멀티플레이어 메뉴에서 아래 주소를 입력해 접속하세요.</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+                            <div class="flex items-center justify-center px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-emerald-400 font-bold text-sm sm:text-base select-all">
+                                <span id="server-address">your-server-address.com</span>
+                            </div>
+                            <button id="copy-btn" type="button"
+                                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition-colors cursor-pointer whitespace-nowrap">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                                <span id="copy-text">주소 복사</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="install" class="scroll-mt-24 space-y-6">
+                <div class="space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">CurseForge 설치 방법</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">처음 오셨나요? 아래 4단계만 따라 하면 바로 설치할 수 있습니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-bold flex items-center justify-center text-lg">1</div>
+                        <div class="space-y-1.5">
+                            <h3 class="font-bold text-white text-base">CurseForge 앱 설치 및 실행</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                <a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-medium">CurseForge 공식 홈페이지</a>에서 앱(Standalone 권장)을 다운로드해 설치하고 실행합니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-bold flex items-center justify-center text-lg">2</div>
+                        <div class="space-y-1.5">
+                            <h3 class="font-bold text-white text-base">최신 모드팩 (.zip) 다운로드</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                페이지 상단의 <strong class="text-slate-200">최신 모드팩 다운로드</strong> 버튼을 눌러 <code class="text-emerald-300 bg-slate-800 px-1.5 py-0.5 rounded text-xs">.zip</code> 파일을 받습니다. (압축을 풀지 마세요.)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-bold flex items-center justify-center text-lg">3</div>
+                        <div class="space-y-1.5">
+                            <h3 class="font-bold text-white text-base">앱에서 Import로 불러오기</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                <strong class="text-slate-200">Minecraft</strong> 탭 우측 상단의 <strong class="text-slate-200">Import</strong>를 클릭해 받은 <code class="text-emerald-300 bg-slate-800 px-1.5 py-0.5 rounded text-xs">.zip</code> 파일을 선택합니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-bold flex items-center justify-center text-lg">4</div>
+                        <div class="space-y-1.5">
+                            <h3 class="font-bold text-white text-base">자동 설치 완료 후 서버 접속</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                모든 모드가 자동으로 받아지면 <strong class="text-slate-200">Play</strong> 버튼으로 실행하고, 위에서 복사한 주소로 접속합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-5 flex items-start gap-3.5">
+                    <svg class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                    <div class="text-sm text-amber-200/90 space-y-1 leading-relaxed">
+                        <p class="font-bold text-amber-300">모드팩 업데이트 시 주의사항</p>
+                        <p>
+                            새 버전의 <code class="text-amber-200 bg-amber-500/20 px-1.5 py-0.5 rounded text-xs">.zip</code> 파일이 올라왔을 때는 기존 프로필에 덮어쓰지 말고,
+                            <strong>새 프로필로 Import</strong>해 실행을 확인한 뒤 이전 프로필을 삭제하는 것을 권장합니다. (필요 시 <code class="text-amber-200 bg-amber-500/20 px-1.5 py-0.5 rounded text-xs">options.txt</code>나 스크린샷 폴더만 옮기세요.)
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="patchnotes" class="scroll-mt-24 space-y-6">
+                <div class="space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">패치노트</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">모드팩의 버전별 변경 사항과 업데이트 내역입니다.</p>
+                </div>
+
+                <div id="patchnotes-list" class="space-y-4"></div>
+            </section>
+        </div>
+
+        <div id="admin-view" class="hidden space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">ADMIN</span>
+                        <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">관리자 대시보드</h1>
+                    </div>
+                    <p class="text-sm text-slate-400">수정한 내용은 Firestore에 저장되어 배포 페이지에 실시간으로 반영됩니다.</p>
+                </div>
+                <button type="button" id="back-to-public-btn"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-sm border border-slate-700 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                    <span>배포 페이지 보기</span>
+                </button>
+            </div>
+
+            <section class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 space-y-6">
+                <div class="space-y-1">
+                    <h2 class="text-lg font-bold text-white">1. 기본 정보 및 링크 설정</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">제목, 다운로드 링크, 서버 주소, 공지사항 등을 변경합니다.</p>
+                </div>
+
+                <form id="site-config-form" class="space-y-5" novalidate>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">상단 로고명</label>
+                            <input type="text" name="brandName"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">메인 제목</label>
+                            <input type="text" name="titleMain"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">제목 강조 단어</label>
+                            <input type="text" name="titleAccent"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-emerald-300">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">한 줄 소개 (줄바꿈 지원)</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">MC 버전</label>
+                            <input type="text" name="mcVersion" placeholder="MC 1.21.1"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">모드 로더</label>
+                            <input type="text" name="loader" placeholder="NeoForge 21.1.268"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">모드팩 버전</label>
+                            <input type="text" name="packVersion" placeholder="v1.1.0"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono text-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">.zip 다운로드 URL</label>
+                            <input type="text" name="downloadUrl" placeholder="https://github.com/아이디/저장소/releases/download/..."
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">저장 파일명 (.zip)</label>
+                            <input type="text" name="downloadFilename" placeholder="TheChaiServer-Modpack-v1.1.0.zip"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono text-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">서버 접속 주소</label>
+                            <input type="text" name="serverAddress" placeholder="example.com"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono text-emerald-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">서버 상태</label>
+                            <select name="serverStatus"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                                <option value="online">온라인</option>
+                                <option value="maintenance">점검 중</option>
+                                <option value="offline">오프라인</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">권장 RAM</label>
+                            <input type="text" name="recommendedRam" placeholder="4GB ~ 6GB"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">최근 업데이트 날짜</label>
+                            <input type="text" name="updatedDate" placeholder="2026.12.28"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono text-white">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">상단 공지사항 (비워두면 숨김)</label>
+                            <input type="text" name="notice" placeholder="예: 오늘 밤 10시 모드팩 업데이트 점검이 있습니다."
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="submit" id="save-config-btn"
+                                class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors cursor-pointer">
+                            기본 정보 저장하기
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 space-y-6">
+                <div class="space-y-1">
+                    <h2 class="text-lg font-bold text-white">2. 패치노트 관리</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">각 줄 앞에 <code class="font-mono text-emerald-300">[추가]</code>, <code class="font-mono text-sky-300">[변경]</code>, <code class="font-mono text-rose-300">[수정]</code>, <code class="font-mono text-slate-300">[제거]</code>를 붙이면 자동으로 배지가 표시됩니다.</p>
+                </div>
+
+                <form id="patchnote-form" class="space-y-4 pb-6 border-b border-slate-800" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">버전</label>
+                            <input type="text" name="version" placeholder="v1.2.0"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">날짜</label>
+                            <input type="date" name="date"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono text-white">
+                        </div>
+                        <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer text-sm text-slate-200">
+                            <input type="checkbox" name="isLatest" checked class="w-4 h-4 accent-emerald-500 rounded">
+                            <span>"최신" 배지 표시</span>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">변경 내역 (한 줄에 한 항목)</label>
+                        <textarea name="entries" rows="4"
+                                  placeholder="[추가] 신규 모드 및 리소스팩 추가&#10;[변경] 서버 최적화 설정 조정&#10;[수정] 일부 크래시 오류 해결"
+                                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white leading-relaxed"></textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" id="add-patchnote-btn"
+                                class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors cursor-pointer">
+                            패치노트 등록하기
+                        </button>
+                    </div>
+                </form>
+
+                <div class="space-y-3">
+                    <h3 class="text-sm font-bold text-slate-300">등록된 패치노트 목록</h3>
+                    <div id="admin-patchnotes-list" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <section class="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 space-y-6">
+                <div class="space-y-1">
+                    <h2 class="text-lg font-bold text-white">3. 관리자 권한 관리</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">추가된 이메일로 로그인한 사용자도 관리자 탭을 사용할 수 있습니다. 대표 관리자(<code id="owner-email-display" class="font-mono text-amber-300"></code>)는 보호됩니다.</p>
+                </div>
+
+                <form id="admin-email-form" class="flex flex-col sm:flex-row gap-3" novalidate>
+                    <input type="text" name="email" placeholder="추가할 관리자 이메일 (예: friend@gmail.com)"
+                           class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono text-white">
+                    <button type="submit" id="add-admin-btn"
+                            class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors cursor-pointer whitespace-nowrap">
+                        관리자 추가
+                    </button>
+                </form>
+
+                <div id="admin-emails-list" class="space-y-2"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-800/80 bg-slate-950/50 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>&copy; 2026 <span id="footer-brand">The Chai Server</span>. All rights reserved.</p>
+            <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+        </div>
+    </footer>
+
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+                <h2 class="text-lg font-bold text-white">계정 인증</h2>
+                <button type="button" id="close-auth-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" aria-label="닫기">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800">
+                    <button type="button" id="mode-login-btn"
+                            class="py-2 rounded-lg text-sm font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 transition-colors cursor-pointer">
+                        로그인
+                    </button>
+                    <button type="button" id="mode-signup-btn"
+                            class="py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-slate-200 border border-transparent transition-colors cursor-pointer">
+                        회원가입
+                    </button>
+                </div>
+
+                <div id="auth-error-box" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/30 px-4 py-3 text-xs text-rose-200 leading-relaxed break-all"></div>
+
+                <form id="auth-form" class="space-y-4" novalidate>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">이메일</label>
+                        <input type="email" id="auth-email" autocomplete="email" placeholder="example@gmail.com"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">비밀번호</label>
+                        <input type="password" id="auth-password" autocomplete="current-password" placeholder="6자 이상 입력"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                    </div>
+                    <button type="submit" id="auth-submit-btn"
+                            class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors cursor-pointer">
+                        로그인
+                    </button>
+                </form>
+
+                <p class="text-[11px] text-slate-500 leading-relaxed text-center">
+                    비로그인 상태에서도 다운로드·서버 주소 복사·패치노트 열람이 가능합니다.<br>
+                    관리자 이메일로 가입·로그인하면 상단에 관리자 탭이 표시됩니다.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div id="toast-inner" class="flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-300 text-sm font-semibold shadow-2xl shadow-black/50">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            <span id="toast-message">완료되었습니다.</span>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/12.11.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.11.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        (function () {
+            var MY_FIREBASE_CONFIG = {
+                apiKey: "AIzaSyCrXagCfgj1Ig0dMQZxLnvGewCIe9N8dWA",
+                authDomain: "mods-9d9c2.firebaseapp.com",
+                projectId: "mods-9d9c2",
+                storageBucket: "mods-9d9c2.firebasestorage.app",
+                messagingSenderId: "398029600903",
+                appId: "1:398029600903:web:5109d0337a15158aade022"
+            };
+
+            var OWNER_ADMIN_EMAIL = "leejjibong3411@gmail.com".trim().toLowerCase();
+
+            var DEFAULT_CONFIG = {
+                brandName: "The Chai Server",
+                titleMain: "The Chai Server",
+                titleAccent: "Modpack",
+                description: "Create 자동화, 요리, 차원 탐험 보스 모드가 어우러진 서버 전용 모드팩입니다." + String.fromCharCode(10) + "아래 버튼으로 최신 파일을 받아 바로 접속해 보세요.",
+                mcVersion: "MC 1.21.1",
+                loader: "NeoForge 21.1.268",
+                packVersion: "v1.1.0",
+                downloadUrl: "https://example.com/modpack-v1.1.0.zip",
+                downloadFilename: "TheChaiServer-Modpack-v1.1.0.zip",
+                updatedDate: "2026.12.28",
+                recommendedRam: "4GB ~ 6GB",
+                serverAddress: "your-server-address.com",
+                serverStatus: "online",
+                notice: ""
+            };
+
+            var DEFAULT_PATCH_NOTES = [
+                {
+                    id: "default-1",
+                    version: "v1.1.0",
+                    date: "2026-12-28",
+                    isLatest: true,
+                    isDefault: true,
+                    items: [
+                        { type: "ADD", text: "신규 탐험 차원(Eternal Starlight) 및 관련 호환 모드 구성 반영" },
+                        { type: "CHANGE", text: "서버 안정성 및 클라이언트 메모리 최적화 설정 조정" },
+                        { type: "FIX", text: "일부 모드 의존성 충돌 및 접속 오류 수정" }
+                    ]
+                },
+                {
+                    id: "default-2",
+                    version: "v1.0.0",
+                    date: "2026-12-20",
+                    isLatest: false,
+                    isDefault: true,
+                    items: [
+                        { type: "ADD", text: "MC 1.21.1 (NeoForge 21.1.268) 기반 The Chai Server 모드팩 최초 배포" },
+                        { type: "ADD", text: "Create, Farmer's Delight, Deeper and Darker 및 편의 기능(/tpa, /home) 적용" }
+                    ]
+                }
+            ];
+
+            function makeEl(tag, className, text) {
+                var node = document.createElement(tag);
+                if (className) {
+                    node.className = className;
+                }
+                if (text !== undefined && text !== null) {
+                    node.textContent = String(text);
+                }
+                return node;
+            }
+
+            function clearEl(node) {
+                while (node && node.firstChild) {
+                    node.removeChild(node.firstChild);
+                }
+            }
+
+            function findAttrTarget(node, attrName) {
+                var cur = node;
+                while (cur && cur !== document) {
+                    if (cur.getAttribute && cur.getAttribute(attrName)) {
+                        return cur;
+                    }
+                    cur = cur.parentNode;
+                }
+                return null;
+            }
+
+            function getTodayDateString() {
+                var now = new Date();
+                var y = now.getFullYear();
+                var m = String(now.getMonth() + 1);
+                var d = String(now.getDate());
+                if (m.length < 2) { m = "0" + m; }
+                if (d.length < 2) { d = "0" + d; }
+                return y + "-" + m + "-" + d;
+            }
+
+            function mergeConfig(base, override) {
+                var out = {};
+                var k;
+                for (k in base) {
+                    if (Object.prototype.hasOwnProperty.call(base, k)) {
+                        out[k] = base[k];
+                    }
+                }
+                if (override) {
+                    for (k in override) {
+                        if (Object.prototype.hasOwnProperty.call(override, k) && override[k] !== undefined && override[k] !== null) {
+                            out[k] = override[k];
+                        }
+                    }
+                }
+                return out;
+            }
+
+            function sanitizeUrl(url) {
+                var raw = String(url == null ? "" : url).trim();
+                var lower = raw.toLowerCase();
+                if (lower.indexOf("http://") === 0 || lower.indexOf("https://") === 0) {
+                    return raw;
+                }
+                return "#";
+            }
+
+            function parsePatchEntries(rawText) {
+                var lines = String(rawText || "").split(String.fromCharCode(10));
+                var result = [];
+                var i;
+                for (i = 0; i < lines.length; i++) {
+                    var line = lines[i].split(String.fromCharCode(13)).join("").trim();
+                    if (!line) {
+                        continue;
+                    }
+                    var type = "INFO";
+                    var text = line;
+                    if (line.indexOf("[추가]") === 0) {
+                        type = "ADD";
+                        text = line.substring(4).trim();
+                    } else if (line.indexOf("[변경]") === 0) {
+                        type = "CHANGE";
+                        text = line.substring(4).trim();
+                    } else if (line.indexOf("[수정]") === 0) {
+                        type = "FIX";
+                        text = line.substring(4).trim();
+                    } else if (line.indexOf("[제거]") === 0) {
+                        type = "REMOVE";
+                        text = line.substring(4).trim();
+                    }
+                    if (text.length > 0) {
+                        result.push({ type: type, text: text });
+                    }
+                }
+                return result;
+            }
+
+            function getBadgeMeta(type) {
+                if (type === "ADD") {
+                    return { label: "추가", cls: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" };
+                }
+                if (type === "CHANGE") {
+                    return { label: "변경", cls: "bg-sky-500/15 text-sky-400 border-sky-500/30" };
+                }
+                if (type === "FIX") {
+                    return { label: "수정", cls: "bg-rose-500/15 text-rose-400 border-rose-500/30" };
+                }
+                if (type === "REMOVE") {
+                    return { label: "제거", cls: "bg-slate-700/50 text-slate-300 border-slate-600" };
+                }
+                return { label: "안내", cls: "bg-slate-800 text-slate-300 border-slate-700" };
+            }
+
+            function getFriendlyAuthError(err) {
+                var code = (err && err.code) ? String(err.code) : "";
+                if (code === "auth/operation-not-allowed") {
+                    return "Firebase Console에서 이메일/비밀번호 로그인이 꺼져 있습니다. (auth/operation-not-allowed)";
+                }
+                if (code === "auth/unauthorized-domain") {
+                    return "현재 도메인이 Firebase 승인된 도메인에 없습니다. Authentication → 설정 → 승인된 도메인에 GitHub Pages 도메인(예: 본인아이디.github.io)을 추가해 주세요. (auth/unauthorized-domain)";
+                }
+                if (code === "auth/invalid-api-key") {
+                    return "MY_FIREBASE_CONFIG의 apiKey가 올바르지 않습니다. (auth/invalid-api-key)";
+                }
+                if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
+                    return "이메일 또는 비밀번호가 올바르지 않습니다.";
+                }
+                if (code === "auth/email-already-in-use") {
+                    return "이미 가입된 이메일입니다. 로그인 탭을 이용해 주세요.";
+                }
+                if (code === "auth/weak-password") {
+                    return "비밀번호는 6자 이상으로 입력해 주세요.";
+                }
+                if (code === "auth/invalid-email") {
+                    return "올바른 이메일 형식이 아닙니다.";
+                }
+                if (code === "auth/network-request-failed") {
+                    return "네트워크 연결에 실패했습니다. 인터넷 연결을 확인하세요.";
+                }
+                return "인증 오류: " + (code || (err && err.message) || "알 수 없는 오류");
+            }
+
+            function boot() {
+                var el = {
+                    logoBtn: document.getElementById("logo-btn"),
+                    navBrand: document.getElementById("nav-brand"),
+                    footerBrand: document.getElementById("footer-brand"),
+                    adminTabBtn: document.getElementById("admin-tab-btn"),
+                    adminTabLabel: document.getElementById("admin-tab-label"),
+                    openLoginBtn: document.getElementById("open-login-btn"),
+                    userMenu: document.getElementById("user-menu"),
+                    userEmailBadge: document.getElementById("user-email-badge"),
+                    logoutBtn: document.getElementById("logout-btn"),
+                    setupBanner: document.getElementById("setup-warning-banner"),
+                    setupBannerText: document.getElementById("setup-warning-text"),
+                    publicView: document.getElementById("public-view"),
+                    adminView: document.getElementById("admin-view"),
+                    backToPublicBtn: document.getElementById("back-to-public-btn"),
+                    siteNoticeBox: document.getElementById("site-notice-box"),
+                    siteNoticeText: document.getElementById("site-notice-text"),
+                    badgeMc: document.getElementById("badge-mc"),
+                    badgeLoader: document.getElementById("badge-loader"),
+                    badgeVersion: document.getElementById("badge-version"),
+                    heroTitleMain: document.getElementById("hero-title-main"),
+                    heroTitleAccent: document.getElementById("hero-title-accent"),
+                    heroDescription: document.getElementById("hero-description"),
+                    downloadBtn: document.getElementById("download-btn"),
+                    metaUpdated: document.getElementById("meta-updated"),
+                    metaRam: document.getElementById("meta-ram"),
+                    statusDotPing: document.getElementById("status-dot-ping"),
+                    statusDotSolid: document.getElementById("status-dot-solid"),
+                    statusLabel: document.getElementById("status-label"),
+                    serverAddress: document.getElementById("server-address"),
+                    copyBtn: document.getElementById("copy-btn"),
+                    copyText: document.getElementById("copy-text"),
+                    patchnotesList: document.getElementById("patchnotes-list"),
+                    adminPatchnotesList: document.getElementById("admin-patchnotes-list"),
+                    adminEmailsList: document.getElementById("admin-emails-list"),
+                    ownerEmailDisplay: document.getElementById("owner-email-display"),
+                    siteConfigForm: document.getElementById("site-config-form"),
+                    saveConfigBtn: document.getElementById("save-config-btn"),
+                    patchnoteForm: document.getElementById("patchnote-form"),
+                    addPatchnoteBtn: document.getElementById("add-patchnote-btn"),
+                    adminEmailForm: document.getElementById("admin-email-form"),
+                    addAdminBtn: document.getElementById("add-admin-btn"),
+                    authModal: document.getElementById("auth-modal"),
+                    closeAuthModal: document.getElementById("close-auth-modal"),
+                    modeLoginBtn: document.getElementById("mode-login-btn"),
+                    modeSignupBtn: document.getElementById("mode-signup-btn"),
+                    authErrorBox: document.getElementById("auth-error-box"),
+                    authForm: document.getElementById("auth-form"),
+                    authEmail: document.getElementById("auth-email"),
+                    authPassword: document.getElementById("auth-password"),
+                    authSubmitBtn: document.getElementById("auth-submit-btn"),
+                    toast: document.getElementById("toast"),
+                    toastInner: document.getElementById("toast-inner"),
+                    toastMessage: document.getElementById("toast-message")
+                };
+
+                var auth = null;
+                var db = null;
+                var firebaseState = "loading";
+                var firebaseLoadError = "";
+                var currentUser = null;
+                var isAdmin = false;
+                var activeView = "public";
+                var authMode = "login";
+                var currentConfig = mergeConfig(DEFAULT_CONFIG, null);
+                var unsubscribeAdmins = null;
+                var toastTimeout = null;
+                var copyBtnTimeout = null;
+
+                function showBanner(msg) {
+                    el.setupBannerText.textContent = msg;
+                    el.setupBanner.classList.remove("hidden");
+                }
+
+                window.addEventListener("error", function (event) {
+                    var msg = (event && event.message) ? event.message : "알 수 없는 오류";
+                    showBanner("스크립트 오류: " + msg);
+                });
+
+                function showToast(message, isError) {
+                    el.toastMessage.textContent = message;
+                    if (isError) {
+                        el.toastInner.className = "flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900 border border-rose-500/40 text-rose-300 text-sm font-semibold shadow-2xl shadow-black/50";
+                    } else {
+                        el.toastInner.className = "flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-300 text-sm font-semibold shadow-2xl shadow-black/50";
+                    }
+                    el.toast.classList.remove("opacity-0", "translate-y-4");
+                    el.toast.classList.add("opacity-100", "translate-y-0");
+
+                    if (toastTimeout) {
+                        clearTimeout(toastTimeout);
+                    }
+                    toastTimeout = setTimeout(function () {
+                        el.toast.classList.remove("opacity-100", "translate-y-0");
+                        el.toast.classList.add("opacity-0", "translate-y-4");
+                    }, 2800);
+                }
+
+                function fillConfigForm(data) {
+                    var f = el.siteConfigForm.elements;
+                    f.brandName.value = data.brandName || "";
+                    f.titleMain.value = data.titleMain || "";
+                    f.titleAccent.value = data.titleAccent || "";
+                    f.description.value = data.description || "";
+                    f.mcVersion.value = data.mcVersion || "";
+                    f.loader.value = data.loader || "";
+                    f.packVersion.value = data.packVersion || "";
+                    f.downloadUrl.value = data.downloadUrl || "";
+                    f.downloadFilename.value = data.downloadFilename || "";
+                    f.serverAddress.value = data.serverAddress || "";
+                    f.serverStatus.value = data.serverStatus || "online";
+                    f.recommendedRam.value = data.recommendedRam || "";
+                    f.updatedDate.value = data.updatedDate || "";
+                    f.notice.value = data.notice || "";
+                }
+
+                function switchView(view) {
+                    if (view === "admin" && !isAdmin) {
+                        return;
+                    }
+                    activeView = view;
+                    if (view === "admin") {
+                        el.publicView.classList.add("hidden");
+                        el.adminView.classList.remove("hidden");
+                        el.adminTabLabel.textContent = "배포 페이지";
+                        fillConfigForm(currentConfig);
+                    } else {
+                        el.adminView.classList.add("hidden");
+                        el.publicView.classList.remove("hidden");
+                        el.adminTabLabel.textContent = "관리자";
+                    }
+                    window.scrollTo(0, 0);
+                }
+
+                function setAuthMode(mode) {
+                    authMode = mode;
+                    if (firebaseState === "error") {
+                        el.authErrorBox.textContent = firebaseLoadError;
+                        el.authErrorBox.classList.remove("hidden");
+                    } else {
+                        el.authErrorBox.classList.add("hidden");
+                        el.authErrorBox.textContent = "";
+                    }
+                    if (mode === "login") {
+                        el.modeLoginBtn.className = "py-2 rounded-lg text-sm font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 transition-colors cursor-pointer";
+                        el.modeSignupBtn.className = "py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-slate-200 border border-transparent transition-colors cursor-pointer";
+                        el.authSubmitBtn.textContent = "로그인";
+                        el.authPassword.setAttribute("autocomplete", "current-password");
+                    } else {
+                        el.modeSignupBtn.className = "py-2 rounded-lg text-sm font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 transition-colors cursor-pointer";
+                        el.modeLoginBtn.className = "py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-slate-200 border border-transparent transition-colors cursor-pointer";
+                        el.authSubmitBtn.textContent = "회원가입";
+                        el.authPassword.setAttribute("autocomplete", "new-password");
+                    }
+                }
+
+                function openAuthModal() {
+                    setAuthMode("login");
+                    el.authModal.classList.remove("hidden");
+                    setTimeout(function () {
+                        if (el.authEmail) {
+                            el.authEmail.focus();
+                        }
+                    }, 50);
+                }
+
+                function closeAuthModal() {
+                    el.authModal.classList.add("hidden");
+                    el.authForm.reset();
+                    el.authErrorBox.classList.add("hidden");
+                }
+
+                function renderConfig(cfg) {
+                    var data = mergeConfig(DEFAULT_CONFIG, cfg);
+                    currentConfig = data;
+
+                    document.title = data.brandName + " Modpack - 공식 배포 페이지";
+                    el.navBrand.textContent = data.brandName;
+                    el.footerBrand.textContent = data.brandName;
+                    el.badgeMc.textContent = data.mcVersion;
+                    el.badgeLoader.textContent = data.loader;
+                    el.badgeVersion.textContent = data.packVersion + " (Latest)";
+                    el.heroTitleMain.textContent = data.titleMain;
+                    el.heroTitleAccent.textContent = data.titleAccent;
+                    el.heroDescription.textContent = data.description;
+                    el.metaUpdated.textContent = data.updatedDate;
+                    el.metaRam.textContent = data.recommendedRam;
+                    el.serverAddress.textContent = data.serverAddress;
+
+                    el.downloadBtn.setAttribute("href", sanitizeUrl(data.downloadUrl));
+                    el.downloadBtn.setAttribute("download", data.downloadFilename || "modpack.zip");
+
+                    var noticeText = String(data.notice || "").trim();
+                    if (noticeText) {
+                        el.siteNoticeText.textContent = noticeText;
+                        el.siteNoticeBox.classList.remove("hidden");
+                    } else {
+                        el.siteNoticeBox.classList.add("hidden");
+                    }
+
+                    var status = data.serverStatus || "online";
+                    if (status === "maintenance") {
+                        el.statusDotPing.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75";
+                        el.statusDotSolid.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500";
+                        el.statusLabel.className = "px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30";
+                        el.statusLabel.textContent = "점검 중";
+                    } else if (status === "offline") {
+                        el.statusDotPing.className = "hidden";
+                        el.statusDotSolid.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500";
+                        el.statusLabel.className = "px-2 py-0.5 rounded-md text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30";
+                        el.statusLabel.textContent = "오프라인";
+                    } else {
+                        el.statusDotPing.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75";
+                        el.statusDotSolid.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500";
+                        el.statusLabel.className = "px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+                        el.statusLabel.textContent = "온라인";
+                    }
+
+                    if (activeView === "admin") {
+                        fillConfigForm(data);
+                    }
+                }
+
+                function renderPatchNotes(notes) {
+                    clearEl(el.patchnotesList);
+                    clearEl(el.adminPatchnotesList);
+
+                    if (!notes || notes.length === 0) {
+                        el.patchnotesList.appendChild(
+                            makeEl("div", "rounded-2xl bg-slate-900/50 border border-slate-800 p-8 text-center text-sm text-slate-500", "아직 등록된 패치노트가 없습니다.")
+                        );
+                        el.adminPatchnotesList.appendChild(
+                            makeEl("p", "text-sm text-slate-500", "등록된 패치노트가 없습니다.")
+                        );
+                        return;
+                    }
+
+                    var i;
+                    var j;
+                    for (i = 0; i < notes.length; i++) {
+                        var note = notes[i];
+                        var cardTone = (i === 0) ? "bg-slate-900/70 border-slate-800" : "bg-slate-900/50 border-slate-800/80";
+                        var textTone = (i === 0) ? "text-slate-300" : "text-slate-400";
+
+                        var article = makeEl("article", "rounded-2xl " + cardTone + " border p-6 space-y-4");
+                        var header = makeEl("div", "flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/80");
+                        var titleWrap = makeEl("div", "flex items-center gap-2.5");
+                        titleWrap.appendChild(makeEl("span", "font-mono font-bold text-lg " + ((i === 0) ? "text-white" : "text-slate-200"), note.version || ""));
+                        if (note.isLatest) {
+                            titleWrap.appendChild(makeEl("span", "px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30", "최신"));
+                        }
+                        header.appendChild(titleWrap);
+                        header.appendChild(makeEl("time", "text-xs sm:text-sm font-mono text-slate-400", note.date || ""));
+                        article.appendChild(header);
+
+                        var ul = makeEl("ul", "space-y-2.5 text-sm " + textTone);
+                        var items = note.items || [];
+                        for (j = 0; j < items.length; j++) {
+                            var item = items[j];
+                            var badge = getBadgeMeta(item.type);
+                            var li = makeEl("li", "flex items-start gap-2.5");
+                            li.appendChild(makeEl("span", "flex-shrink-0 px-2 py-0.5 rounded text-[11px] font-bold border mt-0.5 " + badge.cls, badge.label));
+                            li.appendChild(makeEl("span", "", item.text || ""));
+                            ul.appendChild(li);
+                        }
+                        article.appendChild(ul);
+                        el.patchnotesList.appendChild(article);
+
+                        var row = makeEl("div", "flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-800 " + (note.isDefault ? "bg-slate-950/60" : "bg-slate-950"));
+                        var info = makeEl("div", "flex items-center gap-2.5 text-sm min-w-0");
+                        info.appendChild(makeEl("span", "font-mono font-bold " + (note.isDefault ? "text-slate-300" : "text-white"), note.version || ""));
+                        info.appendChild(makeEl("span", "text-xs font-mono text-slate-400", note.date || ""));
+
+                        if (note.isDefault) {
+                            info.appendChild(makeEl("span", "px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-400", "기본 예시"));
+                            row.appendChild(info);
+                            row.appendChild(makeEl("span", "text-xs text-slate-500 whitespace-nowrap", "새 글 등록 시 대체됨"));
+                        } else {
+                            if (note.isLatest) {
+                                info.appendChild(makeEl("span", "px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30", "최신"));
+                            }
+                            info.appendChild(makeEl("span", "text-xs text-slate-500 truncate", "(" + items.length + "개 항목)"));
+                            row.appendChild(info);
+                            var delBtn = makeEl("button", "px-3 py-1 rounded-lg text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer whitespace-nowrap", "삭제");
+                            delBtn.setAttribute("type", "button");
+                            delBtn.setAttribute("data-delete-patch", note.id);
+                            row.appendChild(delBtn);
+                        }
+                        el.adminPatchnotesList.appendChild(row);
+                    }
+                }
+
+                function renderAdminEmails(emails) {
+                    clearEl(el.adminEmailsList);
+                    var seen = {};
+                    var list = [OWNER_ADMIN_EMAIL];
+                    seen[OWNER_ADMIN_EMAIL] = true;
+                    var i;
+                    for (i = 0; i < emails.length; i++) {
+                        var em = String(emails[i] || "").toLowerCase();
+                        if (em && !seen[em]) {
+                            seen[em] = true;
+                            list.push(em);
+                        }
+                    }
+
+                    for (i = 0; i < list.length; i++) {
+                        var email = list[i];
+                        var isOwner = (email === OWNER_ADMIN_EMAIL);
+                        var row = makeEl("div", "flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800");
+                        var left = makeEl("div", "flex items-center gap-2 min-w-0");
+                        left.appendChild(makeEl("span", "font-mono text-sm text-slate-200 truncate", email));
+                        if (isOwner) {
+                            left.appendChild(makeEl("span", "px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap", "대표"));
+                            row.appendChild(left);
+                            row.appendChild(makeEl("span", "text-xs text-slate-500 whitespace-nowrap", "보호됨"));
+                        } else {
+                            row.appendChild(left);
+                            var rmBtn = makeEl("button", "px-3 py-1 rounded-lg text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer whitespace-nowrap", "제거");
+                            rmBtn.setAttribute("type", "button");
+                            rmBtn.setAttribute("data-remove-admin", email);
+                            row.appendChild(rmBtn);
+                        }
+                        el.adminEmailsList.appendChild(row);
+                    }
+                }
+
+                function markCopied() {
+                    el.copyText.textContent = "복사됨!";
+                    el.copyBtn.classList.add("border-emerald-500/60", "bg-emerald-500/10");
+                    if (copyBtnTimeout) {
+                        clearTimeout(copyBtnTimeout);
+                    }
+                    copyBtnTimeout = setTimeout(function () {
+                        el.copyText.textContent = "주소 복사";
+                        el.copyBtn.classList.remove("border-emerald-500/60", "bg-emerald-500/10");
+                    }, 2000);
+                    showToast("서버 주소가 클립보드에 복사되었습니다!", false);
+                }
+
+                function selectAddressText() {
+                    try {
+                        var range = document.createRange();
+                        range.selectNodeContents(el.serverAddress);
+                        var sel = window.getSelection();
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                    } catch (e) {
+                        return;
+                    }
+                }
+
+                function fallbackCopy(address) {
+                    var copied = false;
+                    try {
+                        var tempInput = document.createElement("textarea");
+                        tempInput.value = address;
+                        tempInput.setAttribute("readonly", "");
+                        tempInput.style.position = "fixed";
+                        tempInput.style.top = "-9999px";
+                        tempInput.style.left = "-9999px";
+                        document.body.appendChild(tempInput);
+                        tempInput.focus();
+                        tempInput.select();
+                        copied = document.execCommand("copy");
+                        document.body.removeChild(tempInput);
+                    } catch (e) {
+                        copied = false;
+                    }
+
+                    if (copied) {
+                        markCopied();
+                    } else {
+                        selectAddressText();
+                        showToast("자동 복사가 차단되었습니다. 선택된 주소를 Ctrl+C로 복사해 주세요.", true);
+                    }
+                }
+
+                function copyServerAddress() {
+                    var address = String(el.serverAddress.textContent || "").trim();
+                    if (!address) {
+                        return;
+                    }
+                    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+                        navigator.clipboard.writeText(address).then(function () {
+                            markCopied();
+                        }).catch(function () {
+                            fallbackCopy(address);
+                        });
+                    } else {
+                        fallbackCopy(address);
+                    }
+                }
+
+                function stopAdminListener() {
+                    if (unsubscribeAdmins) {
+                        unsubscribeAdmins();
+                        unsubscribeAdmins = null;
+                    }
+                }
+
+                function startAdminListener() {
+                    stopAdminListener();
+                    unsubscribeAdmins = db.collection("admins").onSnapshot(
+                        function (snapshot) {
+                            var list = [];
+                            var i;
+                            for (i = 0; i < snapshot.docs.length; i++) {
+                                list.push(snapshot.docs[i].id.toLowerCase());
+                            }
+                            renderAdminEmails(list);
+                        },
+                        function () {
+                            renderAdminEmails([]);
+                        }
+                    );
+                }
+
+                function checkAdminStatus(user, callback) {
+                    if (!user || !user.email) {
+                        callback(false);
+                        return;
+                    }
+                    var email = String(user.email).toLowerCase();
+                    if (email === OWNER_ADMIN_EMAIL) {
+                        callback(true);
+                        return;
+                    }
+                    db.collection("admins").doc(email).get().then(function (snap) {
+                        callback(Boolean(snap && snap.exists));
+                    }).catch(function () {
+                        callback(false);
+                    });
+                }
+
+                function armTwoStepButton(btn, confirmLabel, defaultLabel) {
+                    if (btn.getAttribute("data-confirm") !== "1") {
+                        btn.setAttribute("data-confirm", "1");
+                        btn.textContent = confirmLabel;
+                        btn.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-rose-500 text-white border border-rose-400 transition-colors cursor-pointer whitespace-nowrap";
+                        setTimeout(function () {
+                            if (btn && btn.parentNode && !btn.disabled && btn.getAttribute("data-confirm") === "1") {
+                                btn.setAttribute("data-confirm", "0");
+                                btn.textContent = defaultLabel;
+                                btn.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer whitespace-nowrap";
+                            }
+                        }, 3500);
+                        return false;
+                    }
+                    return true;
+                }
+
+                el.logoBtn.addEventListener("click", function () { switchView("public"); });
+                el.backToPublicBtn.addEventListener("click", function () { switchView("public"); });
+                el.adminTabBtn.addEventListener("click", function () {
+                    switchView(activeView === "admin" ? "public" : "admin");
+                });
+                var navLinks = document.querySelectorAll("[data-nav-public]");
+                var idx;
+                for (idx = 0; idx < navLinks.length; idx++) {
+                    navLinks[idx].addEventListener("click", function () {
+                        if (activeView === "admin") {
+                            switchView("public");
+                        }
+                    });
+                }
+
+                el.copyBtn.addEventListener("click", copyServerAddress);
+                el.openLoginBtn.addEventListener("click", openAuthModal);
+                el.closeAuthModal.addEventListener("click", closeAuthModal);
+                el.authModal.addEventListener("click", function (e) {
+                    if (e.target === el.authModal) {
+                        closeAuthModal();
+                    }
+                });
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape" && !el.authModal.classList.contains("hidden")) {
+                        closeAuthModal();
+                    }
+                });
+                el.modeLoginBtn.addEventListener("click", function () { setAuthMode("login"); });
+                el.modeSignupBtn.addEventListener("click", function () { setAuthMode("signup"); });
+
+                el.authForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    if (firebaseState !== "ready" || !auth) {
+                        el.authErrorBox.textContent = firebaseLoadError || "Firebase 연결에 실패했습니다.";
+                        el.authErrorBox.classList.remove("hidden");
+                        return;
+                    }
+
+                    var email = String(el.authEmail.value || "").trim().toLowerCase();
+                    var password = String(el.authPassword.value || "");
+                    if (!email || email.indexOf("@") === -1) {
+                        el.authErrorBox.textContent = "올바른 이메일 주소를 입력해 주세요.";
+                        el.authErrorBox.classList.remove("hidden");
+                        return;
+                    }
+                    if (password.length < 6) {
+                        el.authErrorBox.textContent = "비밀번호는 6자 이상 입력해 주세요.";
+                        el.authErrorBox.classList.remove("hidden");
+                        return;
+                    }
+
+                    el.authErrorBox.classList.add("hidden");
+                    el.authSubmitBtn.disabled = true;
+                    el.authSubmitBtn.textContent = (authMode === "login") ? "로그인 중..." : "가입 처리 중...";
+
+                    var req = (authMode === "login")
+                        ? auth.signInWithEmailAndPassword(email, password)
+                        : auth.createUserWithEmailAndPassword(email, password);
+
+                    req.then(function () {
+                        showToast((authMode === "login") ? "로그인되었습니다." : "회원가입 및 로그인이 완료되었습니다.", false);
+                        closeAuthModal();
+                    }).catch(function (err) {
+                        el.authErrorBox.textContent = getFriendlyAuthError(err);
+                        el.authErrorBox.classList.remove("hidden");
+                    }).then(function () {
+                        el.authSubmitBtn.disabled = false;
+                        el.authSubmitBtn.textContent = (authMode === "login") ? "로그인" : "회원가입";
+                    });
+                });
+
+                el.logoutBtn.addEventListener("click", function () {
+                    if (!auth) {
+                        return;
+                    }
+                    auth.signOut().then(function () {
+                        showToast("로그아웃되었습니다.", false);
+                    }).catch(function () {
+                        showToast("로그아웃 중 오류가 발생했습니다.", true);
+                    });
+                });
+
+                el.siteConfigForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    if (!isAdmin || !db) {
+                        return;
+                    }
+                    var f = el.siteConfigForm.elements;
+                    var brandName = String(f.brandName.value || "").trim();
+                    var titleMain = String(f.titleMain.value || "").trim();
+                    var downloadUrl = String(f.downloadUrl.value || "").trim();
+                    var serverAddress = String(f.serverAddress.value || "").trim();
+
+                    if (!brandName || !titleMain || !serverAddress) {
+                        showToast("상단 로고명, 메인 제목, 서버 접속 주소를 입력해 주세요.", true);
+                        return;
+                    }
+                    if (sanitizeUrl(downloadUrl) === "#") {
+                        showToast("다운로드 URL은 http:// 또는 https:// 로 시작해야 합니다.", true);
+                        return;
+                    }
+
+                    var payload = {
+                        brandName: brandName,
+                        titleMain: titleMain,
+                        titleAccent: String(f.titleAccent.value || "").trim(),
+                        description: String(f.description.value || "").trim(),
+                        mcVersion: String(f.mcVersion.value || "").trim(),
+                        loader: String(f.loader.value || "").trim(),
+                        packVersion: String(f.packVersion.value || "").trim(),
+                        downloadUrl: downloadUrl,
+                        downloadFilename: String(f.downloadFilename.value || "").trim() || "modpack.zip",
+                        serverAddress: serverAddress,
+                        serverStatus: f.serverStatus.value || "online",
+                        recommendedRam: String(f.recommendedRam.value || "").trim(),
+                        updatedDate: String(f.updatedDate.value || "").trim(),
+                        notice: String(f.notice.value || "").trim(),
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        updatedBy: (currentUser && currentUser.email) ? currentUser.email : ""
+                    };
+
+                    el.saveConfigBtn.disabled = true;
+                    el.saveConfigBtn.textContent = "저장 중...";
+                    db.collection("config").doc("site").set(payload, { merge: true }).then(function () {
+                        showToast("기본 정보가 실시간으로 저장되었습니다.", false);
+                    }).catch(function (err) {
+                        var msg = (err && (err.code || err.message)) || "알 수 없는 오류";
+                        showToast("저장 실패: " + msg, true);
+                    }).then(function () {
+                        el.saveConfigBtn.disabled = false;
+                        el.saveConfigBtn.textContent = "기본 정보 저장하기";
+                    });
+                });
+
+                el.patchnoteForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    if (!isAdmin || !db) {
+                        return;
+                    }
+                    var f = el.patchnoteForm.elements;
+                    var version = String(f.version.value || "").trim();
+                    var date = String(f.date.value || "").trim();
+                    var isLatest = Boolean(f.isLatest.checked);
+                    var items = parsePatchEntries(f.entries.value);
+
+                    if (!version || !date) {
+                        showToast("버전과 날짜를 입력해 주세요.", true);
+                        return;
+                    }
+                    if (items.length === 0) {
+                        showToast("변경 내역을 한 줄 이상 입력해 주세요.", true);
+                        return;
+                    }
+
+                    el.addPatchnoteBtn.disabled = true;
+                    el.addPatchnoteBtn.textContent = "등록 중...";
+                    db.collection("patchNotes").add({
+                        version: version,
+                        date: date,
+                        isLatest: isLatest,
+                        items: items,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        author: (currentUser && currentUser.email) ? currentUser.email : ""
+                    }).then(function () {
+                        el.patchnoteForm.reset();
+                        f.date.value = getTodayDateString();
+                        f.isLatest.checked = true;
+                        showToast("새 패치노트가 등록되었습니다.", false);
+                    }).catch(function (err) {
+                        var msg = (err && (err.code || err.message)) || "알 수 없는 오류";
+                        showToast("등록 실패: " + msg, true);
+                    }).then(function () {
+                        el.addPatchnoteBtn.disabled = false;
+                        el.addPatchnoteBtn.textContent = "패치노트 등록하기";
+                    });
+                });
+
+                el.adminPatchnotesList.addEventListener("click", function (e) {
+                    var btn = findAttrTarget(e.target, "data-delete-patch");
+                    if (!btn || !isAdmin || !db) {
+                        return;
+                    }
+                    if (!armTwoStepButton(btn, "확인 (삭제)", "삭제")) {
+                        return;
+                    }
+                    var id = btn.getAttribute("data-delete-patch");
+                    btn.disabled = true;
+                    db.collection("patchNotes").doc(id).delete().then(function () {
+                        showToast("패치노트가 삭제되었습니다.", false);
+                    }).catch(function (err) {
+                        var msg = (err && (err.code || err.message)) || "알 수 없는 오류";
+                        showToast("삭제 실패: " + msg, true);
+                        btn.disabled = false;
+                    });
+                });
+
+                el.adminEmailForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    if (!isAdmin || !db) {
+                        return;
+                    }
+                    var email = String(el.adminEmailForm.elements.email.value || "").trim().toLowerCase();
+                    if (!email || email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+                        showToast("올바른 관리자 이메일을 입력해 주세요.", true);
+                        return;
+                    }
+
+                    el.addAdminBtn.disabled = true;
+                    db.collection("admins").doc(email).set({
+                        email: email,
+                        addedBy: (currentUser && currentUser.email) ? currentUser.email : "",
+                        addedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }).then(function () {
+                        el.adminEmailForm.reset();
+                        showToast(email + " 계정에 관리자 권한을 부여했습니다.", false);
+                    }).catch(function (err) {
+                        var msg = (err && (err.code || err.message)) || "알 수 없는 오류";
+                        showToast("추가 실패: " + msg, true);
+                    }).then(function () {
+                        el.addAdminBtn.disabled = false;
+                    });
+                });
+
+                el.adminEmailsList.addEventListener("click", function (e) {
+                    var btn = findAttrTarget(e.target, "data-remove-admin");
+                    if (!btn || !isAdmin || !db) {
+                        return;
+                    }
+                    var email = btn.getAttribute("data-remove-admin");
+                    if (!email || email === OWNER_ADMIN_EMAIL) {
+                        return;
+                    }
+                    if (!armTwoStepButton(btn, "확인 (제거)", "제거")) {
+                        return;
+                    }
+                    btn.disabled = true;
+                    db.collection("admins").doc(email).delete().then(function () {
+                        showToast(email + " 관리자 권한을 제거했습니다.", false);
+                    }).catch(function (err) {
+                        var msg = (err && (err.code || err.message)) || "알 수 없는 오류";
+                        showToast("제거 실패: " + msg, true);
+                        btn.disabled = false;
+                    });
+                });
+
+                el.ownerEmailDisplay.textContent = OWNER_ADMIN_EMAIL;
+                el.patchnoteForm.elements.date.value = getTodayDateString();
+                renderConfig(DEFAULT_CONFIG);
+                renderPatchNotes(DEFAULT_PATCH_NOTES);
+                renderAdminEmails([]);
+
+                if (typeof window.firebase === "undefined" || !window.firebase.initializeApp) {
+                    firebaseState = "error";
+                    firebaseLoadError = "Firebase SDK를 불러오지 못했습니다. 광고 차단기를 끄거나 네트워크를 확인해 주세요.";
+                    showBanner(firebaseLoadError);
+                    return;
+                }
+
+                try {
+                    if (!window.firebase.apps || window.firebase.apps.length === 0) {
+                        window.firebase.initializeApp(MY_FIREBASE_CONFIG);
+                    }
+                    auth = window.firebase.auth();
+                    db = window.firebase.firestore();
+                    firebaseState = "ready";
+
+                    db.collection("config").doc("site").onSnapshot(
+                        function (snapshot) {
+                            if (snapshot.exists) {
+                                renderConfig(snapshot.data());
+                            } else {
+                                renderConfig(DEFAULT_CONFIG);
+                            }
+                        },
+                        function (err) {
+                            var msg = (err && (err.code || err.message)) || "권한 또는 네트워크 오류";
+                            showBanner("기본 정보 로드 경고: " + msg);
+                        }
+                    );
+
+                    db.collection("patchNotes").orderBy("createdAt", "desc").onSnapshot(
+                        function (snapshot) {
+                            if (snapshot.empty) {
+                                renderPatchNotes(DEFAULT_PATCH_NOTES);
+                            } else {
+                                var notes = [];
+                                var i;
+                                for (i = 0; i < snapshot.docs.length; i++) {
+                                    var d = snapshot.docs[i];
+                                    var data = d.data() || {};
+                                    notes.push({
+                                        id: d.id,
+                                        version: data.version || "",
+                                        date: data.date || "",
+                                        isLatest: Boolean(data.isLatest),
+                                        items: data.items || [],
+                                        isDefault: false
+                                    });
+                                }
+                                renderPatchNotes(notes);
+                            }
+                        },
+                        function (err) {
+                            var msg = (err && (err.code || err.message)) || "권한 또는 네트워크 오류";
+                            showBanner("패치노트 로드 경고: " + msg);
+                        }
+                    );
+
+                    auth.onAuthStateChanged(function (user) {
+                        currentUser = user;
+                        if (user) {
+                            el.openLoginBtn.classList.add("hidden");
+                            el.userMenu.classList.remove("hidden");
+                            el.userEmailBadge.textContent = user.email || "";
+
+                            checkAdminStatus(user, function (result) {
+                                if (!currentUser || currentUser.uid !== user.uid) {
+                                    return;
+                                }
+                                isAdmin = result;
+                                if (isAdmin) {
+                                    el.adminTabBtn.classList.remove("hidden");
+                                    startAdminListener();
+                                } else {
+                                    el.adminTabBtn.classList.add("hidden");
+                                    stopAdminListener();
+                                    if (activeView === "admin") {
+                                        switchView("public");
+                                    }
+                                }
+                            });
+                        } else {
+                            isAdmin = false;
+                            el.openLoginBtn.classList.remove("hidden");
+                            el.userMenu.classList.add("hidden");
+                            el.adminTabBtn.classList.add("hidden");
+                            stopAdminListener();
+                            if (activeView === "admin") {
+                                switchView("public");
+                            }
+                        }
+                    });
+                } catch (err) {
+                    firebaseState = "error";
+                    firebaseLoadError = "Firebase 초기화 실패: " + ((err && err.message) || String(err));
+                    showBanner(firebaseLoadError);
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", boot);
+            } else {
+                boot();
+            }
+        })();
+    </script>
+</body>
+</html>
